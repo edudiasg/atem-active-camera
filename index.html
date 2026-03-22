@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>ATEM Active Camera</title>
+    <style>
+      .camera {
+        padding: 20px;
+        margin: 10px;
+        width: 120px;
+        text-align: center;
+        border-radius: 8px;
+        background: lightgray;
+        font-size: 20px;
+      }
+      .active {
+        background: lightgreen;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ATEM Active Camera</h1>
+    <div id="cams"></div>
+
+    <script>
+      const cams = [1, 2, 3, 4, 5, 6, 7, 8];
+
+      async function update() {
+        const res = await fetch("/status");
+        const data = await res.json();
+
+        const container = document.getElementById("cams");
+        container.innerHTML = "";
+
+        cams.forEach((c) => {
+          const div = document.createElement("div");
+          div.className =
+            "camera" + (c === data.program_input ? " active" : "");
+          div.innerText = "Camera " + c;
+          container.appendChild(div);
+        });
+      }
+
+      setInterval(update, 300);
+      update();
+    </script>
+  </body>
+</html>
