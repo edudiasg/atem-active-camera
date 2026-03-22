@@ -1,0 +1,12 @@
+[package]
+name = "atem-active-camera"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+atem-rs = { git = "https://github.com/petersimonsson/atem-rs.git" }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+
+eframe = { version = "0.27", features = ["wgpu"] }
+egui = "0.27"
